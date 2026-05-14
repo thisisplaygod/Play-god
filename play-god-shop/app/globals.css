@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: var(--font-body), "Cormorant Infant", serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .custom-cursor {
+    cursor: none;
+  }
+
+  .custom-cursor *,
+  .custom-cursor *::before,
+  .custom-cursor *::after {
+    cursor: none;
+  }
+}
+
+/* Custom crosshair cursor */
+.cursor-dot {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #c8ccd4;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.cursor-dot::before,
+.cursor-dot::after {
+  content: "";
+  position: absolute;
+  background-color: #c8ccd4;
+}
+
+/* Horizontal crosshair arm */
+.cursor-dot::before {
+  width: 8px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Vertical crosshair arm */
+.cursor-dot::after {
+  width: 1px;
+  height: 8px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
