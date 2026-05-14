@@ -64,3 +64,42 @@
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+/* ── Keyframe animations ──────────────────────────────────────────────────── */
+
+/* Floating ornaments in the hero */
+@keyframes floatA {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-14px) rotate(6deg); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(-5deg); }
+}
+@keyframes floatC {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(8deg); }
+}
+
+.ornament-1 { animation: floatA 6s ease-in-out infinite; }
+.ornament-2 { animation: floatB 8s ease-in-out infinite; }
+.ornament-3 { animation: floatC 7s ease-in-out infinite 1s; }
+
+/* Starfield particles */
+@keyframes starFloat {
+  0%   { transform: translateY(0)      rotate(0deg);   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Marquee ribbon */
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marqueeScroll 30s linear infinite;
+  width: max-content;
+}
